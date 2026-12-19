@@ -18,9 +18,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian",s
 header.band{background:var(--redbg);color:#fff;padding-bottom:clamp(90px,10vw,130px)}
 h1{font:900 clamp(32px,6vw,52px)/1.05 "Noto Serif Georgian",serif;margin:0 0 10px}
 header p{margin:0;max-width:62ch;font-size:17px;opacity:.95}
-.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.word{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;background:rgba(255,255,255,.14);padding:10px 16px;border-radius:12px}
-.word b{font-weight:800}.word s{opacity:.75}
 main{margin-top:clamp(-110px,-9vw,-70px)}
 .stage{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px rgba(80,0,10,.18);padding:clamp(18px,3.5vw,40px);max-width:820px;margin:0 auto}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -67,7 +64,6 @@ footer a{color:inherit}
 <header class="band"><div class="wrap">
 <h1>სწორია თუ არასწორია?</h1>
 <p>შეამოწმე, რამდენად სწორად ლაპარაკობ და წერ ქართულად: გავრცელებული შეცდომები, ბარბარიზმები და კალკები.</p>
-<div class="meta"><div class="word" id="wod"></div></div>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="stage">
@@ -94,7 +90,6 @@ const D=WORDS.map(([w,r,n,s])=>({w,r,n,s}));
 const byW={};D.forEach((d,i)=>byW[d.w]=i);
 const RS=new Set(D.map(d=>d.r)),WS=new Set(D.map(d=>d.w));
 const SAFE_W=D.map((d,i)=>i).filter(i=>!RS.has(D[i].w)),SAFE_R=D.map((d,i)=>i).filter(i=>!WS.has(D[i].r));
-const NEW=[["ჰეშთეგი","თემსაკვეთი"],["ტოპინგი","თავსართავი"],["ჰიპერმარკეტი","უზარბაზარი"]];
 const SIGNS=[
 {t:"გაყიდვაშია ახალი კოლექცია!",b:"გაყიდვაშია",k:"გაყიდვაშია"},
 {t:"საცურაო ბასეინი ღიაა ყოველდღე",b:"ბასეინი",k:"ბასეინი"},
@@ -124,9 +119,6 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],
 const pick=(n,not,pool)=>{const s=new Set(not);const out=[];while(out.length<n){const i=pool[rnd(pool.length)];if(!s.has(i)){s.add(i);out.push(i)}}return out};
 const norm=s=>s.trim().replace(/\s+/g," ").replace(/[.!?,]+$/,"");
 const store={get(k){try{return JSON.parse(localStorage.getItem("ka-quiz-"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("ka-quiz-"+k,JSON.stringify(v))}catch(e){}}};
-const day=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
-const wd=day%5==0?NEW[(day/5|0)%NEW.length]:[D[(day*37)%D.length].w,D[(day*37)%D.length].r];
-$("wod").innerHTML=`<span>დღის სიტყვა:</span><s>${esc(wd[0])}</s><span>→</span><b>${esc(wd[1])}</b>`;
 
 // a question: {k:"pair"|"right"|"wrong"|"type", i:index, opts:[{t,ok,i}]}
 function makeQ(kind,nopt){

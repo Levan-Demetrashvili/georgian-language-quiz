@@ -154,6 +154,4 @@ for(const lvl of [0,1,2]){
   const errs=[];new JSDOM(h,{runScripts:'dangerously',url:'https://example.test/',beforeParse(w){w.addEventListener('error',e=>errs.push(e.message));Object.defineProperty(w,'localStorage',{get(){throw new Error('blocked')}})}});
   t('works with storage blocked',errs.length===0,errs.join(';'));
 }
-// word of the day
-{const env=boot();t('word of the day shown',env.$('wod').textContent.includes('→'))}
 console.log('PASS',pass,'FAIL',fail.length);fail.slice(0,60).forEach(f=>console.log(' -',f));
