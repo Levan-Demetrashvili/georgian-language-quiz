@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>სწორია თუ არასწორია</title>
+<meta name="claude:search" content="ქართული ენის ინტერაქტიული ქვიზი ასობით გავრცელებულ შეცდომაზე, ბარბარიზმსა და კალკზე, ჟურნალისტის ორთოგრაფიულ-სტილისტიკური ლექსიკონის მიხედვით. რეჟიმები: სამი სირთულის ქვიზი, 60-წამიანი სწრაფი რაუნდი სიცოცხლეებით, აბრაზე შეცდომის პოვნა და სწორი ფორმის ჩაწერა. წითელ-თეთრი, პლაკატისებრი დიზაინი.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&family=Noto+Serif+Georgian:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d0e);--ink:light-dark(#1a1214,#f6eeee);--red:#d4202c;--redbg:light-dark(#d4202c,#8e1820);--soft:light-dark(#fbeaea,#2a1a1c);--line:light-dark(#ecd6d7,#3d2a2c);--ok:light-dark(#0f7a43,#5fd49a);--card:light-dark(#fff,#1f1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--redbg);color:#fff;padding-bottom:clamp(90px,10vw,130px)}
+h1{font:900 clamp(32px,6vw,52px)/1.05 "Noto Serif Georgian",serif;margin:0 0 10px}
+header p{margin:0;max-width:62ch;font-size:17px;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.word{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;background:rgba(255,255,255,.14);padding:10px 16px;border-radius:12px}
+.word b{font-weight:800}.word s{opacity:.75}
+main{margin-top:clamp(-110px,-9vw,-70px)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px rgba(80,0,10,.18);padding:clamp(18px,3.5vw,40px);max-width:820px;margin:0 auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.lvl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px;font-size:14px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px}
+button:focus-visible,input:focus-visible,.sign span:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lvl[hidden]{display:none}
+.lvl button{min-height:40px;padding:6px 14px}
+.lvl button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;opacity:.85;margin-bottom:8px}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font:700 clamp(21px,3.2vw,28px)/1.3 "Noto Serif Georgian",serif;margin:0 0 20px}
+.q em{font-style:normal;color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.opt{font-size:19px;font-weight:600;padding:16px;text-align:center;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--red)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card));text-decoration:line-through}
+.exp{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.exp b{color:var(--red)}.exp small{display:block;margin-top:6px;font-size:13px;opacity:.75}
+.go{background:var(--red);color:#fff;border-color:var(--red);font-weight:800;padding-inline:26px;margin-top:18px}
+.sign{background:#1d4f91;color:#fff;border:6px solid #e8eef6;outline:2px solid #1d4f91;border-radius:10px;padding:22px 18px;font:800 clamp(20px,3.4vw,28px)/1.6 "Noto Sans Georgian",sans-serif;text-align:center;box-shadow:0 10px 0 #0e2e57}
+.sign span{cursor:pointer;border-radius:6px;padding:0 3px}
+.sign span:hover{background:rgba(255,255,255,.18)}
+.sign span.bad{background:var(--red)}.sign span.good{background:#0f7a43}
+.timer{font:900 40px/1 "Noto Serif Georgian",serif;color:var(--red)}
+.qt{height:6px;background:var(--soft);border-radius:6px;overflow:hidden;margin:-12px 0 18px}.qt i{display:block;height:100%;background:var(--ink)}
+.lives{font-size:22px;color:var(--red);letter-spacing:2px}
+form.type{display:flex;flex-wrap:wrap;gap:10px}
+form.type input{flex:1 1 220px;font:inherit;font-size:19px;min-height:52px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+form.type button{min-height:52px}
+.res{text-align:center}.res .big{font:900 clamp(56px,10vw,96px)/1 "Noto Serif Georgian",serif;color:var(--red)}
+.res h2{font:900 30px/1.1 "Noto Serif Georgian",serif;margin:10px 0 6px}
+.mist{text-align:start;margin-top:22px}
+.mist h3{font-size:17px;margin:0 0 8px}
+.mist div{padding:8px 0;border-top:1px solid var(--line)}.mist s{opacity:.65}
+footer{font-size:14px;opacity:.8;text-align:center;max-width:760px;margin:0 auto}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>სწორია თუ არასწორია?</h1>
+<p>შეამოწმე, რამდენად სწორად ლაპარაკობ და წერ ქართულად: გავრცელებული შეცდომები, ბარბარიზმები და კალკები.</p>
+<div class="meta"><div class="word" id="wod"></div></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="stage">
+<div class="tabs" role="group" aria-label="რეჟიმი">
+<button id="m-quiz" aria-pressed="true">ქვიზი</button>
+<button id="m-fast" aria-pressed="false">სწრაფი რაუნდი</button>
+<button id="m-sign" aria-pressed="false">შეცდომა აბრაზე</button>
+<button id="m-type" aria-pressed="false">გაასწორე</button>
+</div>
+<div class="lvl" id="lvl" role="group" aria-label="სირთულე"><span>სირთულე:</span>
+<button id="l-0" aria-pressed="false">მარტივი</button>
+<button id="l-1" aria-pressed="true">საშუალო</button>
+<button id="l-2" aria-pressed="false">რთული</button>
+</div>
+<div id="app"></div>
+</div></main>
+
+
+<script src="words.js"></script>
+<script>
+{
+const SRC=["ჟურნალისტის ორთოგრაფიულ-სტილისტიკური ლექსიკონი, 2009","შ. აფრიდონიძე, „ჩვენი ენა ქართული“","ბარბარიზმი; შდრ. რუსულ-ქართული ლექსიკონი"];
+const D=WORDS.map(([w,r,n,s])=>({w,r,n,s}));
+const byW={};D.forEach((d,i)=>byW[d.w]=i);
+const RS=new Set(D.map(d=>d.r)),WS=new Set(D.map(d=>d.w));
+const SAFE_W=D.map((d,i)=>i).filter(i=>!RS.has(D[i].w)),SAFE_R=D.map((d,i)=>i).filter(i=>!WS.has(D[i].r));
+const NEW=[["ჰეშთეგი","თემსაკვეთი"],["ტოპინგი","თავსართავი"],["ჰიპერმარკეტი","უზარბაზარი"]];
+const SIGNS=[
+{t:"გაყიდვაშია ახალი კოლექცია!",b:"გაყიდვაშია",k:"გაყიდვაშია"},
+{t:"საცურაო ბასეინი ღიაა ყოველდღე",b:"ბასეინი",k:"ბასეინი"},
+{t:"ცივი ლიმონათი და კვასი",b:"კვასი",k:"კვასი"},
+{t:"ახალი ლაბარატორია მეორე სართულზე",b:"ლაბარატორია",k:"ლაბარატორია"},
+{t:"საიმფორმაციო ცენტრი შესასვლელთან",b:"საიმფორმაციო",k:"საიმფორმაციო"},
+{t:"ფართე არჩევანი დაბალ ფასად",b:"ფართე",k:"ფართე"},
+{t:"ბევრი წიგნები ფასდაკლებით",b:"წიგნები",k:"ბევრი წერილები",fix:"წიგნი"},
+{t:"ვზრუნავთ თქვენს კონფორტზე",b:"კონფორტზე",k:"კონფორტი",fix:"კომფორტზე"},
+{t:"რამოდენიმე ადგილი დარჩა!",b:"რამოდენიმე",k:"რამოდენიმე"},
+{t:"უფასო ტრეინინგი დამწყებთათვის",b:"ტრეინინგი",k:"ტრეინინგი"},
+{t:"ხოკეის მოედანი ქალაქის ცენტრში",b:"ხოკეის",k:"ხოკეი",fix:"ჰოკეის"},
+{t:"სტეპენდია საუკეთესო სტუდენტებს",b:"სტეპენდია",k:"სტეპენდია"},
+{t:"ჩვენს მიერ შექმნილი ტკბილეული",b:"ჩვენს",k:"ჩვენს მიერ",fix:"ჩვენ"},
+{t:"საბავშო სათამაშოები ყველა ასაკისთვის",b:"საბავშო",k:"საბავშო"},
+{t:"ვაფშე დაბალი ფასები ყველაფერზე",b:"ვაფშე",k:"ვაფშე"},
+{t:"გადმომირეკე ნებისმიერ დროს!",b:"გადმომირეკე",k:"გადმომირეკე"},
+{t:"ორიგინალური დეზადორატორი სამ ფერში",b:"დეზადორატორი",k:"დეზადორატორი"},
+{t:"ზოგიერთი საკითხები მოგვარდა",b:"საკითხები",k:"ზოგიერთი საკითხები",fix:"საკითხი"}
+].filter(s=>s.k in byW);
+const TITLES=[[90,"ენის მცველი","შენ ქართულის ნორმებს ზედმიწევნით იცნობ."],[70,"ბარბარიზმების მონადირე","ძალიან კარგი შედეგია, ცოტაც და ენის მცველი გახდები."],[45,"ცნობისმოყვარე","კარგი დასაწყისია. შეცდომებს ქვემოთ ნახავ."],[0,"დამწყები","არაუშავს, ყოველ შეცდომას ახსნა მოჰყვება."]];
+const LV=[{n:10,opts:2,t:0},{n:15,opts:4,t:0},{n:20,opts:4,t:10}];
+const $=i=>document.getElementById(i),app=$("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=n=>Math.random()*n|0;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(n,not,pool)=>{const s=new Set(not);const out=[];while(out.length<n){const i=pool[rnd(pool.length)];if(!s.has(i)){s.add(i);out.push(i)}}return out};
+const norm=s=>s.trim().replace(/\s+/g," ").replace(/[.!?,]+$/,"");
+const store={get(k){try{return JSON.parse(localStorage.getItem("ka-quiz-"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("ka-quiz-"+k,JSON.stringify(v))}catch(e){}}};
+const day=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
+const wd=day%5==0?NEW[(day/5|0)%NEW.length]:[D[(day*37)%D.length].w,D[(day*37)%D.length].r];
+$("wod").innerHTML=`<span>დღის სიტყვა:</span><s>${esc(wd[0])}</s><span>→</span><b>${esc(wd[1])}</b>`;
+
+// a question: {k:"pair"|"right"|"wrong"|"type", i:index, opts:[{t,ok,i}]}
+function makeQ(kind,nopt){
+  const base=kind=="right"?SAFE_R:kind=="wrong"?SAFE_W:D.map((_,j)=>j);
+  const i=base[rnd(base.length)],d=D[i];
+  if(kind=="type")return{k:"type",i};
+  if(nopt==2)return{k:"pair",i,opts:shuf([{t:d.r,ok:1,i},{t:d.w,ok:0,i}])};
+  if(kind=="right"){const o=pick(3,[i],SAFE_W);return{k:"right",i,opts:shuf([{t:d.r,ok:1,i},...o.map(j=>({t:D[j].w,ok:0,i:j}))])}}
+  const o=pick(3,[i],SAFE_R);return{k:"wrong",i,opts:shuf([{t:d.w,ok:1,i},...o.map(j=>({t:D[j].r,ok:0,i:j}))])};
+}
+function makeSet(){
+  const L=LV[S.lvl],qs=[];
+  for(let n=0;n<(S.mode=="type"?12:L.n);n++){
+    let kind=S.mode=="type"?"type":L.opts==2?"pair":(n%2?"wrong":"right");
+    if(S.mode=="quiz"&&S.lvl==2&&n%4==3)kind="type";
+    qs.push(makeQ(kind,L.opts));
+  }
+  return qs;
+}
+let S={},tick=null,qtick=null;
+function start(mode){
+  clearInterval(tick);clearInterval(qtick);
+  const lvl=S.lvl??1;
+  S={mode,lvl,i:0,score:0,answered:null,done:false,left:60,lives:3,miss:[],qs:[],qleft:0};
+  if(mode=="sign")S.qs=shuf(SIGNS).slice(0,8);
+  else if(mode=="fast")S.qs=[makeQ("right",4)];
+  else S.qs=makeSet();
+  if(mode=="fast")tick=setInterval(()=>{S.left--;if(S.left<=0){S.left=0;finish();render()}else{const t=document.querySelector(".timer");if(t)t.textContent=S.left}},1000);
+  for(const m of["quiz","fast","sign","type"])$("m-"+m).setAttribute("aria-pressed",m==mode);
+  $("lvl").hidden=mode!="quiz";
+  for(let l=0;l<3;l++)$("l-"+l).setAttribute("aria-pressed",l==S.lvl);
+  newQ();render();
+}
+function newQ(){
+  clearInterval(qtick);
+  if(S.mode=="quiz"&&LV[S.lvl].t&&S.i<S.qs.length){S.qleft=LV[S.lvl].t;qtick=setInterval(()=>{S.qleft--;if(S.qleft<=0){clearInterval(qtick);if(S.answered==null)answer(null)}else{const b=document.querySelector(".qt i");if(b)b.style.width=S.qleft/LV[S.lvl].t*100+"%"}},1000)}
+}
+function finish(){S.done=true;clearInterval(tick);clearInterval(qtick)}
+function answer(v){
+  const q=S.qs[S.i],d=D[q.i];let ok;
+  if(q.k=="type")ok=v!=null&&norm(v)==norm(d.r);
+  else ok=v!=null&&q.opts[v].ok;
+  clearInterval(qtick);
+  if(ok)S.score++;else S.miss.push(q.i);
+  S.answered=v==null?-1:v;S.ok=ok;
+  if(S.mode=="fast"){
+    if(!ok){S.lives--;if(S.lives<=0){S.i++;finish();return render()}}
+    S.i++;S.qs.push(makeQ(S.i%2?"wrong":"right",4));S.answered=null;S.flash=ok?"":`არასწორია: სწორი ფორმაა „${d.r}“`;
+  }
+  render();
+}
+function explain(q){
+  const d=D[q.i];
+  const base=`სწორია „${esc(d.r)}“, და არა „${esc(d.w)}“.`;
+  return `${base}${d.n?" "+esc(d.n):""}<small>წყარო: ${SRC[d.s]}</small>`;
+}
+function result(){
+  const total=S.mode=="fast"?S.i:S.qs.length;
+  const p=total?Math.round(S.score/total*100):0,t=TITLES.find(x=>p>=x[0]);
+  const key=S.mode+(S.mode=="quiz"?S.lvl:""),best=store.get(key)||0;
+  const sc=S.mode=="fast"?S.score:p;if(sc>best)store.set(key,sc);
+  const bestTxt=S.mode=="fast"?`რეკორდი: ${Math.max(best,sc)} სწორი პასუხი`:`რეკორდი: ${Math.max(best,sc)}%`;
+  const txt=`„სწორია თუ არასწორია?“ ქვიზში ${S.score}/${total} მივიღე, ჩემი ტიტულია „${t[1]}“. შენც სცადე!`;
+  const miss=[...new Set(S.miss)].slice(0,12).map(i=>`<div><s>${esc(D[i].w)}</s> → <b>${esc(D[i].r)}</b></div>`).join("");
+  app.innerHTML=`<div class="res"><div class="big">${S.score}/${total}</div><h2>${t[1]}</h2><p>${t[2]}<br><small>${bestTxt}</small></p>
+  <button class="go" id="again">თავიდან</button>
+  ${miss?`<div class="mist"><h3>გაიმეორე ეს სიტყვები</h3>${miss}</div>`:""}</div>`;
+  $("again").onclick=()=>start(S.mode);
+}
+function head(){
+  if(S.mode=="fast")return`<div class="top"><span>სწორი: ${S.score}</span><span class="lives" aria-label="სიცოცხლე ${S.lives}">${"♥".repeat(S.lives)}${"♡".repeat(3-S.lives)}</span><span class="timer">${S.left}</span></div>${S.flash?`<p class="exp" style="margin:0 0 16px">${esc(S.flash)}</p>`:""}`;
+  const n=S.qs.length;
+  return`<div class="top"><span>${S.mode=="sign"?"აბრა":"კითხვა"} ${S.i+1} / ${n}</span><span>ქულა: ${S.score}</span></div><div class="bar"><i style="width:${S.i/n*100}%"></i></div>`+
+   (S.mode=="quiz"&&LV[S.lvl].t&&S.answered==null?`<div class="qt"><i style="width:${S.qleft/LV[S.lvl].t*100}%"></i></div>`:"");
+}
+function nextBtn(){return`<button class="go" id="next">${S.i+1<S.qs.length?"შემდეგი":"შედეგი"}</button>`}
+function bindNext(){const n=$("next");if(n){n.onclick=()=>{S.i++;S.answered=null;if(S.i>=S.qs.length)finish();else newQ();render()};n.focus()}}
+function render(){
+  if(S.done||(S.mode!="fast"&&S.i>=S.qs.length))return result();
+  if(S.mode=="sign")return renderSign();
+  const q=S.qs[S.i],d=D[q.i],shown=S.answered!=null&&S.mode!="fast";
+  let body="";
+  if(q.k=="type"){
+    body=`<p class="q">გაასწორე: <em>${esc(d.w)}</em></p>
+    <form class="type" id="tf"><input id="ta" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ჩაწერე სწორი ფორმა" aria-label="სწორი ფორმა" ${shown?"disabled":""}><button class="go" style="margin:0" ${shown?"disabled":""}>შემოწმება</button></form>`;
+  }else{
+    const qt=q.k=="pair"?"რომელია სწორი?":q.k=="right"?"იპოვე ერთადერთი <em>სწორი</em> ფორმა":"იპოვე ერთადერთი <em>შეცდომა</em>";
+    body=`<p class="q">${qt}</p><div class="opts">${q.opts.map((o,n)=>{
+      let c="";if(shown){if(o.ok)c=q.k=="wrong"?"bad":"good";else if(n==S.answered)c=q.k=="wrong"?"":"bad"}
+      return`<button class="opt ${c}" data-n="${n}" ${shown?"disabled":""}>${esc(o.t)}</button>`}).join("")}</div>`;
+  }
+  let exp="";
+  if(shown)exp=`<div class="exp"><b>${S.answered===-1?"დრო ამოიწურა.":S.ok?"სწორია!":"არასწორია."}</b> ${explain(q)}</div>${nextBtn()}`;
+  app.innerHTML=head()+body+exp;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.n));
+  const f=$("tf");if(f){f.onsubmit=e=>{e.preventDefault();answer($("ta").value)};if(!shown)$("ta").focus()}
+  bindNext();
+}
+function renderSign(){
+  const s=S.qs[S.i],d=D[byW[s.k]],words=s.t.split(" ");
+  let exp="";
+  if(S.answered!=null)exp=`<div class="exp"><b>${S.ok?"იპოვე!":"ეს არა."}</b> შეცდომაა „${esc(s.b)}“, სწორია „${esc(s.fix||d.r)}“.${d.n?" "+esc(d.n):""}<small>წყარო: ${SRC[d.s]}</small></div>${nextBtn()}`;
+  app.innerHTML=head()+`<p class="q">დააჭირე შეცდომიან სიტყვას</p><div class="sign">${words.map((w,n)=>{
+    const clean=w.replace(/[,!.]/g,"");let c="";if(S.answered!=null){if(clean==s.b)c="good";else if(n==S.answered)c="bad"}
+    return`<span role="button" tabindex="0" class="${c}" data-n="${n}">${esc(w)}</span>`}).join(" ")}</div>${exp}`;
+  if(S.answered==null)app.querySelectorAll(".sign span").forEach(sp=>{
+    const f=()=>{const n=+sp.dataset.n;S.answered=n;S.ok=words[n].replace(/[,!.]/g,"")==s.b;if(S.ok)S.score++;else S.miss.push(byW[s.k]);render()};
+    sp.onclick=f;sp.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();f()}}});
+  bindNext();
+}
+for(const m of["quiz","fast","sign","type"])$("m-"+m).onclick=()=>start(m);
+for(let l=0;l<3;l++)$("l-"+l).onclick=()=>{S.lvl=l;start("quiz")};
+start("quiz");
+}
+</script>
+</body>
+</html>
